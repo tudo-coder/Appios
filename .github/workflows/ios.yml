@@ -1,0 +1,31 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Latest Stable Xcode
+        run: |
+          # Use the default selected Xcode on the runner
+          xcodebuild -version
+
+      - name: Build Project
+        run: |
+          xcodebuild \
+            -project SwiftUICIGitHubExample.xcodeproj \
+            -scheme SwiftUICIGitHubExample \
+            -destination "platform=iOS Simulator,name=iPhone 15" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
